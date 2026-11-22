@@ -12,4 +12,5 @@
 - [ ] Dashboard do professor (cursos, aulas, materiais, alunos, publicação)
 - [ ] Painel administrativo (estatísticas, usuários, aprovação de professores, cursos)
 - [ ] Testes de regras (pontuação do teste)
+- [ ] Página "Sobre o Projeto" editável (equipe, orientadores, instituição, versão) + links menu/rodapé
 - [ ] Verificação ponta a ponta
