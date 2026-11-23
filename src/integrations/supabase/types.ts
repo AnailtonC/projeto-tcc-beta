@@ -395,6 +395,84 @@ export type Database = {
         }
         Relationships: []
       }
+      project_info: {
+        Row: {
+          acknowledgments: string
+          course: string
+          credits: string
+          id: number
+          institution: string
+          objective: string
+          presentation: string
+          purpose: string
+          technologies: string[]
+          updated_at: string
+          version: string
+          year: string
+        }
+        Insert: {
+          acknowledgments?: string
+          course?: string
+          credits?: string
+          id?: number
+          institution?: string
+          objective?: string
+          presentation?: string
+          purpose?: string
+          technologies?: string[]
+          updated_at?: string
+          version?: string
+          year?: string
+        }
+        Update: {
+          acknowledgments?: string
+          course?: string
+          credits?: string
+          id?: number
+          institution?: string
+          objective?: string
+          presentation?: string
+          purpose?: string
+          technologies?: string[]
+          updated_at?: string
+          version?: string
+          year?: string
+        }
+        Relationships: []
+      }
+      project_people: {
+        Row: {
+          created_at: string
+          group_type: string
+          id: string
+          link_url: string | null
+          name: string
+          order_index: number
+          photo_url: string | null
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          group_type: string
+          id?: string
+          link_url?: string | null
+          name: string
+          order_index?: number
+          photo_url?: string | null
+          role?: string
+        }
+        Update: {
+          created_at?: string
+          group_type?: string
+          id?: string
+          link_url?: string | null
+          name?: string
+          order_index?: number
+          photo_url?: string | null
+          role?: string
+        }
+        Relationships: []
+      }
       student_projects: {
         Row: {
           created_at: string
