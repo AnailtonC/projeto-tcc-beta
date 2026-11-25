@@ -23,6 +23,12 @@ import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
 import { Route as CursosIndexRouteImport } from './routes/cursos.index'
 import { Route as CursosCourseIdRouteImport } from './routes/cursos.$courseId'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminConteudosRouteImport } from './routes/_authenticated/admin/conteudos'
+import { Route as AuthenticatedAdminCursosRouteImport } from './routes/_authenticated/admin/cursos'
+import { Route as AuthenticatedAdminMensagensRouteImport } from './routes/_authenticated/admin/mensagens'
+import { Route as AuthenticatedAdminProfessoresRouteImport } from './routes/_authenticated/admin/professores'
+import { Route as AuthenticatedAdminUsuariosRouteImport } from './routes/_authenticated/admin/usuarios'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel/index'
 import { Route as AuthenticatedPainelConfiguracoesRouteImport } from './routes/_authenticated/painel/configuracoes'
 import { Route as AuthenticatedPainelCursosRouteImport } from './routes/_authenticated/painel/cursos'
@@ -116,6 +122,41 @@ const CursosCourseIdRoute = CursosCourseIdRouteImport.update({
   path: '/cursos/$courseId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminConteudosRoute =
+  AuthenticatedAdminConteudosRouteImport.update({
+    id: '/conteudos',
+    path: '/conteudos',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCursosRoute =
+  AuthenticatedAdminCursosRouteImport.update({
+    id: '/cursos',
+    path: '/cursos',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminMensagensRoute =
+  AuthenticatedAdminMensagensRouteImport.update({
+    id: '/mensagens',
+    path: '/mensagens',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminProfessoresRoute =
+  AuthenticatedAdminProfessoresRouteImport.update({
+    id: '/professores',
+    path: '/professores',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminUsuariosRoute =
+  AuthenticatedAdminUsuariosRouteImport.update({
+    id: '/usuarios',
+    path: '/usuarios',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedPainelIndexRoute =
   AuthenticatedPainelIndexRouteImport.update({
     id: '/',
@@ -250,13 +291,18 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/painel': typeof AuthenticatedPainelRouteRouteWithChildren
   '/professor': typeof AuthenticatedProfessorRouteRouteWithChildren
   '/areas/$slug': typeof AreasSlugRoute
   '/cursos/$courseId': typeof CursosCourseIdRoute
   '/areas/': typeof AreasIndexRoute
   '/cursos/': typeof CursosIndexRoute
+  '/admin/conteudos': typeof AuthenticatedAdminConteudosRoute
+  '/admin/cursos': typeof AuthenticatedAdminCursosRoute
+  '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/admin/professores': typeof AuthenticatedAdminProfessoresRoute
+  '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/painel/configuracoes': typeof AuthenticatedPainelConfiguracoesRoute
   '/painel/cursos': typeof AuthenticatedPainelCursosRoute
   '/painel/linkedin': typeof AuthenticatedPainelLinkedinRoute
@@ -269,6 +315,7 @@ export interface FileRoutesByFullPath {
   '/professor/configuracoes': typeof AuthenticatedProfessorConfiguracoesRoute
   '/professor/materiais': typeof AuthenticatedProfessorMateriaisRoute
   '/professor/perfil': typeof AuthenticatedProfessorPerfilRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/professor/': typeof AuthenticatedProfessorIndexRoute
   '/painel/aprendizagem/$courseId': typeof AuthenticatedPainelAprendizagemCourseIdRoute
@@ -286,11 +333,15 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/cursos/$courseId': typeof CursosCourseIdRoute
   '/areas': typeof AreasIndexRoute
   '/cursos': typeof CursosIndexRoute
+  '/admin/conteudos': typeof AuthenticatedAdminConteudosRoute
+  '/admin/cursos': typeof AuthenticatedAdminCursosRoute
+  '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/admin/professores': typeof AuthenticatedAdminProfessoresRoute
+  '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/painel/configuracoes': typeof AuthenticatedPainelConfiguracoesRoute
   '/painel/cursos': typeof AuthenticatedPainelCursosRoute
   '/painel/linkedin': typeof AuthenticatedPainelLinkedinRoute
@@ -303,6 +354,7 @@ export interface FileRoutesByTo {
   '/professor/configuracoes': typeof AuthenticatedProfessorConfiguracoesRoute
   '/professor/materiais': typeof AuthenticatedProfessorMateriaisRoute
   '/professor/perfil': typeof AuthenticatedProfessorPerfilRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/professor': typeof AuthenticatedProfessorIndexRoute
   '/painel/aprendizagem/$courseId': typeof AuthenticatedPainelAprendizagemCourseIdRoute
@@ -322,13 +374,18 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/painel': typeof AuthenticatedPainelRouteRouteWithChildren
   '/_authenticated/professor': typeof AuthenticatedProfessorRouteRouteWithChildren
   '/areas/$slug': typeof AreasSlugRoute
   '/cursos/$courseId': typeof CursosCourseIdRoute
   '/areas/': typeof AreasIndexRoute
   '/cursos/': typeof CursosIndexRoute
+  '/_authenticated/admin/conteudos': typeof AuthenticatedAdminConteudosRoute
+  '/_authenticated/admin/cursos': typeof AuthenticatedAdminCursosRoute
+  '/_authenticated/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/_authenticated/admin/professores': typeof AuthenticatedAdminProfessoresRoute
+  '/_authenticated/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/_authenticated/painel/configuracoes': typeof AuthenticatedPainelConfiguracoesRoute
   '/_authenticated/painel/cursos': typeof AuthenticatedPainelCursosRoute
   '/_authenticated/painel/linkedin': typeof AuthenticatedPainelLinkedinRoute
@@ -341,6 +398,7 @@ export interface FileRoutesById {
   '/_authenticated/professor/configuracoes': typeof AuthenticatedProfessorConfiguracoesRoute
   '/_authenticated/professor/materiais': typeof AuthenticatedProfessorMateriaisRoute
   '/_authenticated/professor/perfil': typeof AuthenticatedProfessorPerfilRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/_authenticated/professor/': typeof AuthenticatedProfessorIndexRoute
   '/_authenticated/painel/aprendizagem/$courseId': typeof AuthenticatedPainelAprendizagemCourseIdRoute
@@ -367,6 +425,11 @@ export interface FileRouteTypes {
     | '/cursos/$courseId'
     | '/areas/'
     | '/cursos/'
+    | '/admin/conteudos'
+    | '/admin/cursos'
+    | '/admin/mensagens'
+    | '/admin/professores'
+    | '/admin/usuarios'
     | '/painel/configuracoes'
     | '/painel/cursos'
     | '/painel/linkedin'
@@ -379,6 +442,7 @@ export interface FileRouteTypes {
     | '/professor/configuracoes'
     | '/professor/materiais'
     | '/professor/perfil'
+    | '/admin/'
     | '/painel/'
     | '/professor/'
     | '/painel/aprendizagem/$courseId'
@@ -396,11 +460,15 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/sobre'
-    | '/admin'
     | '/areas/$slug'
     | '/cursos/$courseId'
     | '/areas'
     | '/cursos'
+    | '/admin/conteudos'
+    | '/admin/cursos'
+    | '/admin/mensagens'
+    | '/admin/professores'
+    | '/admin/usuarios'
     | '/painel/configuracoes'
     | '/painel/cursos'
     | '/painel/linkedin'
@@ -413,6 +481,7 @@ export interface FileRouteTypes {
     | '/professor/configuracoes'
     | '/professor/materiais'
     | '/professor/perfil'
+    | '/admin'
     | '/painel'
     | '/professor'
     | '/painel/aprendizagem/$courseId'
@@ -438,6 +507,11 @@ export interface FileRouteTypes {
     | '/cursos/$courseId'
     | '/areas/'
     | '/cursos/'
+    | '/_authenticated/admin/conteudos'
+    | '/_authenticated/admin/cursos'
+    | '/_authenticated/admin/mensagens'
+    | '/_authenticated/admin/professores'
+    | '/_authenticated/admin/usuarios'
     | '/_authenticated/painel/configuracoes'
     | '/_authenticated/painel/cursos'
     | '/_authenticated/painel/linkedin'
@@ -450,6 +524,7 @@ export interface FileRouteTypes {
     | '/_authenticated/professor/configuracoes'
     | '/_authenticated/professor/materiais'
     | '/_authenticated/professor/perfil'
+    | '/_authenticated/admin/'
     | '/_authenticated/painel/'
     | '/_authenticated/professor/'
     | '/_authenticated/painel/aprendizagem/$courseId'
@@ -574,6 +649,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/cursos/$courseId'
       preLoaderRoute: typeof CursosCourseIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/conteudos': {
+      id: '/_authenticated/admin/conteudos'
+      path: '/conteudos'
+      fullPath: '/admin/conteudos'
+      preLoaderRoute: typeof AuthenticatedAdminConteudosRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/cursos': {
+      id: '/_authenticated/admin/cursos'
+      path: '/cursos'
+      fullPath: '/admin/cursos'
+      preLoaderRoute: typeof AuthenticatedAdminCursosRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/mensagens': {
+      id: '/_authenticated/admin/mensagens'
+      path: '/mensagens'
+      fullPath: '/admin/mensagens'
+      preLoaderRoute: typeof AuthenticatedAdminMensagensRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/professores': {
+      id: '/_authenticated/admin/professores'
+      path: '/professores'
+      fullPath: '/admin/professores'
+      preLoaderRoute: typeof AuthenticatedAdminProfessoresRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/usuarios': {
+      id: '/_authenticated/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AuthenticatedAdminUsuariosRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/painel/': {
       id: '/_authenticated/painel/'
@@ -725,6 +842,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminConteudosRoute: typeof AuthenticatedAdminConteudosRoute
+  AuthenticatedAdminCursosRoute: typeof AuthenticatedAdminCursosRoute
+  AuthenticatedAdminMensagensRoute: typeof AuthenticatedAdminMensagensRoute
+  AuthenticatedAdminProfessoresRoute: typeof AuthenticatedAdminProfessoresRoute
+  AuthenticatedAdminUsuariosRoute: typeof AuthenticatedAdminUsuariosRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminConteudosRoute: AuthenticatedAdminConteudosRoute,
+    AuthenticatedAdminCursosRoute: AuthenticatedAdminCursosRoute,
+    AuthenticatedAdminMensagensRoute: AuthenticatedAdminMensagensRoute,
+    AuthenticatedAdminProfessoresRoute: AuthenticatedAdminProfessoresRoute,
+    AuthenticatedAdminUsuariosRoute: AuthenticatedAdminUsuariosRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
 interface AuthenticatedPainelRouteRouteChildren {
   AuthenticatedPainelConfiguracoesRoute: typeof AuthenticatedPainelConfiguracoesRoute
   AuthenticatedPainelCursosRoute: typeof AuthenticatedPainelCursosRoute
@@ -799,13 +940,13 @@ const AuthenticatedProfessorRouteRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedPainelRouteRoute: typeof AuthenticatedPainelRouteRouteWithChildren
   AuthenticatedProfessorRouteRoute: typeof AuthenticatedProfessorRouteRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedPainelRouteRoute: AuthenticatedPainelRouteRouteWithChildren,
   AuthenticatedProfessorRouteRoute:
     AuthenticatedProfessorRouteRouteWithChildren,
