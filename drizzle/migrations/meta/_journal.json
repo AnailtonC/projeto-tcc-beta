@@ -29,6 +29,13 @@
       "when": 1795392651160,
       "tag": "0003_project_about",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796235281874,
+      "tag": "0004_tighten_storage_and_people_reads",
+      "breakpoints": true
     }
   ]
 }
