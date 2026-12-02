@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, CheckCircle2, ClipboardList, FileClock, GraduationCap, Presentation, UserCheck, UserX, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,7 +26,7 @@ function AdminHome() {
   if (error || !data) return <p className="text-destructive">Não foi possível carregar as estatísticas.</p>;
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Administração" title="Estatísticas gerais" actions={data.pending_teachers > 0 ? <Button asChild variant="hero"><Link to="/admin/professores">{data.pending_teachers} professor(es) pendente(s)</Link></Button> : undefined} />
+      <PageHeader eyebrow="Administração" title="Estatísticas gerais" actions={TEACHERS_ENABLED && data.pending_teachers > 0 ? <Button asChild variant="hero"><Link to="/admin/professores">{data.pending_teachers} professor(es) pendente(s)</Link></Button> : undefined} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={Users} label="Total de usuários" value={data.total_users} />
         <StatCard icon={GraduationCap} label="Alunos" value={data.students} tone="cyan" />

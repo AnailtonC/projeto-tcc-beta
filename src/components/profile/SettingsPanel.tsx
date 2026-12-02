@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -40,8 +41,8 @@ export function SettingsPanel() {
           <p className="text-sm text-muted-foreground">Nenhuma ação necessária.</p>
         </Section>
       )}
-      {!isTeacher && <TeacherRequestSection />}
-      {isTeacher && (
+      {TEACHERS_ENABLED && !isTeacher && <TeacherRequestSection />}
+      {TEACHERS_ENABLED && isTeacher && (
         <Section title="Acesso docente" description="Você tem acesso ao painel do professor.">
           <Button asChild variant="outline"><Link to="/professor"><Presentation /> Ir para o painel do professor</Link></Button>
         </Section>

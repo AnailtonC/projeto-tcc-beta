@@ -36,6 +36,13 @@
       "when": 1796235281874,
       "tag": "0004_tighten_storage_and_people_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796236486908,
+      "tag": "0005_disable_teacher_area",
+      "breakpoints": true
     }
   ]
 }

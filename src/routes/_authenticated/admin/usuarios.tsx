@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { format } from "date-fns";
@@ -70,7 +71,7 @@ function Users() {
                   <TableCell className="text-muted-foreground">{format(new Date(u.created_at), "dd/MM/yyyy")}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap justify-end gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => setRole(u.id, "teacher", !u.roles.includes("teacher"))}>{u.roles.includes("teacher") ? "Remover professor" : "Tornar professor"}</Button>
+                      {TEACHERS_ENABLED && <Button size="sm" variant="ghost" onClick={() => setRole(u.id, "teacher", !u.roles.includes("teacher"))}>{u.roles.includes("teacher") ? "Remover professor" : "Tornar professor"}</Button>}
                       {u.id !== me && <Button size="sm" variant="ghost" onClick={() => setRole(u.id, "admin", !u.roles.includes("admin"))}>{u.roles.includes("admin") ? "Remover admin" : "Tornar admin"}</Button>}
                       {u.id !== me && (u.status === "active" ? (
                         <AlertDialog>

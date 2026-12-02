@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -10,6 +11,9 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/admin/professores")({
   head: () => ({ meta: [{ title: "Aprovar professores — OrientaTI" }, { name: "robots", content: "noindex" }] }),
+  beforeLoad: () => {
+    if (!TEACHERS_ENABLED) throw redirect({ to: "/admin" });
+  },
   component: Applications,
 });
 

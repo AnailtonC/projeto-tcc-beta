@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Profile = Tables<"profiles">;
@@ -67,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     profile: userId ? profileQ.data : null,
     roles,
     isAdmin: roles.includes("admin"),
-    isTeacher: roles.includes("teacher"),
+    isTeacher: TEACHERS_ENABLED && roles.includes("teacher"),
     refreshProfile: async () => {
       await qc.invalidateQueries({ queryKey: ["me"] });
     },
@@ -89,7 +90,7 @@ export async function fetchRoles(userId: string): Promise<AppRole[]> {
 
 export function homeForRoles(roles: AppRole[]) {
   if (roles.includes("admin")) return "/admin" as const;
-  if (roles.includes("teacher")) return "/professor" as const;
+  if (TEACHERS_ENABLED && roles.includes("teacher")) return "/professor" as const;
   return "/painel" as const;
 }
 

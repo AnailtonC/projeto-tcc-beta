@@ -617,6 +617,7 @@ export type Database = {
         Args: { _application_id: string; _approve: boolean; _note?: string }
         Returns: undefined
       }
+      teachers_enabled: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "teacher" | "student"

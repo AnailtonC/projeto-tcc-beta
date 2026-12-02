@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { fetchRoles, homeForRoles, useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { TEACHERS_ENABLED } from "@/lib/features";
 
 type Mode = "login" | "signup" | "forgot";
 type AuthSearch = { mode?: Mode; redirect?: string };
@@ -189,7 +190,7 @@ function SignupForm() {
         emailRedirectTo: window.location.origin,
         data: {
           full_name: v.full_name,
-          requested_role: v.role,
+          requested_role: TEACHERS_ENABLED ? v.role : "student",
           professional_bio: v.role === "teacher" ? v.professional_bio : undefined,
           expertise: v.role === "teacher" ? v.expertise : undefined,
         },
@@ -208,7 +209,7 @@ function SignupForm() {
         <MailCheck className="mx-auto size-12 text-cyan" />
         <h1 className="mt-4 text-xl font-bold text-foreground">Confirme seu e-mail</h1>
         <p className="mt-2 text-sm text-muted-foreground">Enviamos um link de confirmação para <strong className="text-foreground">{done}</strong>. Clique nele para ativar sua conta.</p>
-        {role === "teacher" && <p className="mt-3 text-sm text-muted-foreground">Sua solicitação de acesso docente será analisada por um administrador.</p>}
+        {TEACHERS_ENABLED && role === "teacher" && <p className="mt-3 text-sm text-muted-foreground">Sua solicitação de acesso docente será analisada por um administrador.</p>}
       </div>
     );
   }
@@ -220,7 +221,7 @@ function SignupForm() {
       <div className="mt-6"><GoogleButton /></div>
       <Divider />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-        <fieldset>
+        {TEACHERS_ENABLED && <fieldset>
           <legend className="mb-2 text-sm font-medium text-foreground">Eu sou</legend>
           <div className="grid grid-cols-2 gap-2">
             {([["student", "Aluno(a)", GraduationCap], ["teacher", "Professor(a)", Presentation]] as const).map(([val, label, Icon]) => (
@@ -229,21 +230,21 @@ function SignupForm() {
               </button>
             ))}
           </div>
-        </fieldset>
+        </fieldset>}
         <div className="space-y-2"><Label htmlFor="full_name">Nome completo</Label><Input id="full_name" autoComplete="name" {...register("full_name")} /><FieldError msg={errors.full_name?.message} /></div>
         <div className="space-y-2"><Label htmlFor="su-email">E-mail</Label><Input id="su-email" type="email" autoComplete="email" {...register("email")} /><FieldError msg={errors.email?.message} /></div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2"><Label htmlFor="su-pass">Senha</Label><Input id="su-pass" type="password" autoComplete="new-password" {...register("password")} /><FieldError msg={errors.password?.message} /></div>
           <div className="space-y-2"><Label htmlFor="su-confirm">Confirmar senha</Label><Input id="su-confirm" type="password" autoComplete="new-password" {...register("confirm")} /><FieldError msg={errors.confirm?.message} /></div>
         </div>
-        {role === "teacher" && (
+        {TEACHERS_ENABLED && role === "teacher" && (
           <div className="space-y-4 rounded-xl border border-cyan/30 bg-cyan/5 p-4">
             <p className="text-xs text-muted-foreground">O acesso docente é liberado após aprovação de um administrador. Enquanto isso, você pode usar a plataforma como aluno(a).</p>
             <div className="space-y-2"><Label htmlFor="expertise">Áreas de atuação</Label><Input id="expertise" placeholder="Ex.: Desenvolvimento Web, Banco de Dados" {...register("expertise")} /></div>
             <div className="space-y-2"><Label htmlFor="bio">Experiência profissional e docente</Label><Textarea id="bio" rows={4} {...register("professional_bio")} /><FieldError msg={errors.professional_bio?.message} /></div>
           </div>
         )}
-        <Button type="submit" variant="hero" className="w-full" size="lg" disabled={isSubmitting}>{isSubmitting ? "Criando conta..." : role === "teacher" ? "Criar conta e solicitar acesso docente" : "Criar conta"}</Button>
+        <Button type="submit" variant="hero" className="w-full" size="lg" disabled={isSubmitting}>{isSubmitting ? "Criando conta..." : TEACHERS_ENABLED && role === "teacher" ? "Criar conta e solicitar acesso docente" : "Criar conta"}</Button>
       </form>
     </div>
   );

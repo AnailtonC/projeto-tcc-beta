@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
+import { TEACHERS_ENABLED } from "@/lib/features";
 import { useAuth } from "@/hooks/use-auth";
 import { useStorageUrl } from "@/lib/storage";
 import { cn } from "@/lib/utils";
@@ -80,7 +81,7 @@ function UserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild><Link to="/painel"><GraduationCap /> Painel do aluno</Link></DropdownMenuItem>
-        {roles.includes("teacher") && <DropdownMenuItem asChild><Link to="/professor"><Presentation /> Painel do professor</Link></DropdownMenuItem>}
+        {TEACHERS_ENABLED && roles.includes("teacher") && <DropdownMenuItem asChild><Link to="/professor"><Presentation /> Painel do professor</Link></DropdownMenuItem>}
         {roles.includes("admin") && <DropdownMenuItem asChild><Link to="/admin"><Shield /> Administração</Link></DropdownMenuItem>}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={signOut} className="text-destructive focus:text-destructive"><LogOut /> Sair</DropdownMenuItem>
